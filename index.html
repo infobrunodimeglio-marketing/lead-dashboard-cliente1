@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lead Dashboard">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkxlYWQgRGFzaGJvYXJkIC0gQUkgR3JvdyBNYXN0ZXIiLAogICJzaG9ydF9uYW1lIjogIkxlYWQgRGFzaCIsCiAgImRlc2NyaXB0aW9uIjogIkdlc3Rpc2NpIGUgbW9uaXRvcmEgbGUgcmljaGllc3RlIGRlaSBjbGllbnRpIiwKICAic3RhcnRfdXJsIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjNjY3ZWVhIiwKICAidGhlbWVfY29sb3IiOiAiIzY2N2VlYSIsCiAgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJyUzRSUzQ3JlY3QgZmlsbD0nJTIzNjY3ZWVhJyB3aWR0aD0nMTAwJyBoZWlnaHQ9JzEwMCcvJTNFJTNDdGV4dCB4PSc1MCUyNScgeT0nNjUlMjUnIGZvbnQtc2l6ZT0nNTAnIGZpbGw9J3doaXRlJyUzRSVGMCU5RiU5QSU4MCUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJyUzRSUzQ3JlY3QgZmlsbD0nJTIzNjY3ZWVhJyB3aWR0aD0nMTAwJyBoZWlnaHQ9JzEwMCcvJTNFJTNDdGV4dCB4PSc1MCUyNScgeT0nNjUlMjUnIGZvbnQtc2l6ZT0nNTAnIGZpbGw9J3doaXRlJyUzRSVGMCU5RiU5QSU4MCUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0=">
+    <title>Dashboard Lead - AI Grow Master</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #1a202c;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .filters {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 13px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .search-bar input {
+            padding-left: 35px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #38a169;
+        }
+
+        .results-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .results-count {
+            color: #4a5568;
+            font-size: 13px;
+        }
+
+        .results-count span {
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .kpi-card.hot { border-left-color: #e53e3e; }
+        .kpi-card.warm { border-left-color: #dd6b20; }
+        .kpi-card.cold { border-left-color: #3182ce; }
+        .kpi-card.won { border-left-color: #38a169; }
+        .kpi-card.support { border-left-color: #d69e2e; }
+
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .kpi-label {
+            color: #718096;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .charts-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 250px;
+        }
+
+        .chart-title {
+            color: #1a202c;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .leads-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            color: #1a202c;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .leads-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .lead-card {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 16px;
+            transition: all 0.3s;
+            border-left: 4px solid #e2e8f0;
+        }
+
+        .lead-card.hot { border-left-color: #e53e3e; background: #fff5f5; }
+        .lead-card.warm { border-left-color: #dd6b20; background: #fffaf0; }
+        .lead-card.cold { border-left-color: #3182ce; background: #ebf8ff; }
+        .lead-card.won { border-left-color: #38a169; background: #f0fff4; }
+        .lead-card.support { border-left-color: #d69e2e; background: #fffff0; }
+
+        .lead-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .lead-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .lead-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lead-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-hot {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .badge-warm {
+            background: #feebc8;
+            color: #c05621;
+        }
+
+        .badge-cold {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        .badge-won {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-support {
+            background: #fefcbf;
+            color: #744210;
+        }
+
+        .lead-date {
+            color: #718096;
+            font-size: 11px;
+        }
+
+        .lead-contacts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #4a5568;
+            font-size: 12px;
+        }
+
+        .lead-details {
+            background: rgba(255,255,255,0.6);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .lead-details-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 4px;
+            font-size: 11px;
+        }
+
+        .lead-details-text {
+            color: #4a5568;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .lead-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .consent-badge {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .consent-yes {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .consent-no {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .status-badge {
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
+            font-size: 16px;
+        }
+
+        @media (max-width: 1200px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Dashboard Lead - AI Grow Master</h1>
+            <p>Gestisci e monitora le richieste dei clienti in tempo reale</p>
+        </div>
+
+        <div class="filters">
+            <div class="filter-grid">
+                <div class="filter-group search-bar">
+                    <label>🔍 Cerca per Nome/Email</label>
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Cerca lead...">
+                </div>
+                <div class="filter-group">
+                    <label>📋 Tipo di Richiesta</label>
+                    <select id="filterType">
+                        <option value="all">Tutte</option>
+                        <option value="preventivo">🔴 Preventivo</option>
+                        <option value="consulenza">🟠 Consulenza</option>
+                        <option value="info_generiche">🔵 Info</option>
+                        <option value="acquisto">🟢 Acquisto</option>
+                        <option value="supporto_tecnico">🟡 Supporto</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>📅 Data Inizio</label>
+                    <input type="date" id="dateFrom">
+                </div>
+                <div class="filter-group">
+                    <label>📅 Data Fine</label>
+                    <input type="date" id="dateTo">
+                </div>
+                <div class="filter-group">
+                    <label>🔄 Ordina</label>
+                    <select id="sortDate">
+                        <option value="desc">Recenti</option>
+                        <option value="asc">Meno Recenti</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-info">
+                <div class="results-count">
+                    Risultati: <span id="resultsCount">0</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="exportCSV()">📥 Esporta CSV</button>
+                    <button class="btn btn-primary" onclick="loadData()">🔄 Aggiorna</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="charts-section">
+            <div class="charts-grid">
+                <div>
+                    <div class="chart-title">📊 Lead per Tipologia</div>
+                    <div class="chart-container"><canvas id="typeChart"></canvas></div>
+                </div>
+                <div>
+                    <div class="chart-title">📈 Trend Ultimi 10 Giorni</div>
+                    <div class="chart-container"><canvas id="trendChart"></canvas></div>
+                </div>
+                <div>
+                    <div class="chart-title">🎯 Funnel Conversione</div>
+                    <div class="chart-container"><canvas id="funnelChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="leads-section">
+            <h2 class="section-title">📋 Elenco Lead</h2>
+            <div id="content"><div class="loading">⏳ Caricamento dati...</div></div>
+        </div>
+    </div>
+
+    <script>
+        let allLeads = [];
+        let typeChart, trendChart, funnelChart;
+
+        function getLeadClass(tipo) {
+            const t = String(tipo).toLowerCase().trim();
+            return {preventivo:'hot',consulenza:'warm',info_generiche:'cold',acquisto:'won',supporto_tecnico:'support'}[t]||'cold';
+        }
+
+        function getBadgeClass(tipo) {
+            const t = String(tipo).toLowerCase().trim();
+            return {preventivo:'badge-hot',consulenza:'badge-warm',info_generiche:'badge-cold',acquisto:'badge-won',supporto_tecnico:'badge-support'}[t]||'badge-cold';
+        }
+
+        function getTipoLabel(tipo) {
+            const t = String(tipo).toLowerCase().trim();
+            return {preventivo:'🔴 Preventivo',consulenza:'🟠 Consulenza',info_generiche:'🔵 Info',acquisto:'🟢 Acquisto',supporto_tecnico:'🟡 Supporto'}[t]||tipo;
+        }
+
+        function formatDate(ts) {
+            if(!ts)return'N/D';
+            const d=new Date(ts);
+            return isNaN(d.getTime())?ts:d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+        }
+
+        function updateKPIs(leads) {
+            const p=leads.filter(l=>l.tipo.toLowerCase()==='preventivo').length;
+            const c=leads.filter(l=>l.tipo.toLowerCase()==='consulenza').length;
+            const i=leads.filter(l=>l.tipo.toLowerCase()==='info_generiche').length;
+            const a=leads.filter(l=>l.tipo.toLowerCase()==='acquisto').length;
+            const s=leads.filter(l=>l.tipo.toLowerCase()==='supporto_tecnico').length;
+            const cr=leads.length>0?((a/leads.length)*100).toFixed(1):0;
+            document.getElementById('kpiGrid').innerHTML=`
+                <div class="kpi-card"><div class="kpi-value">${leads.length}</div><div class="kpi-label">Totale Lead</div></div>
+                <div class="kpi-card hot"><div class="kpi-value">${p}</div><div class="kpi-label">🔴 Caldi</div></div>
+                <div class="kpi-card warm"><div class="kpi-value">${c}</div><div class="kpi-label">🟠 Tiepidi</div></div>
+                <div class="kpi-card cold"><div class="kpi-value">${i}</div><div class="kpi-label">🔵 Freddi</div></div>
+                <div class="kpi-card won"><div class="kpi-value">${a}</div><div class="kpi-label">🟢 Chiusi</div></div>
+                <div class="kpi-card support"><div class="kpi-value">${s}</div><div class="kpi-label">🟡 Supporto</div></div>
+                <div class="kpi-card"><div class="kpi-value">${cr}%</div><div class="kpi-label">Conversione</div></div>
+            `;
+        }
+
+        function updateCharts(leads) {
+            const tc={Preventivo:leads.filter(l=>l.tipo.toLowerCase()==='preventivo').length,Consulenza:leads.filter(l=>l.tipo.toLowerCase()==='consulenza').length,Info:leads.filter(l=>l.tipo.toLowerCase()==='info_generiche').length,Acquisto:leads.filter(l=>l.tipo.toLowerCase()==='acquisto').length,Supporto:leads.filter(l=>l.tipo.toLowerCase()==='supporto_tecnico').length};
+            if(typeChart)typeChart.destroy();
+            typeChart=new Chart(document.getElementById('typeChart'),{type:'doughnut',data:{labels:Object.keys(tc),datasets:[{data:Object.values(tc),backgroundColor:['#e53e3e','#dd6b20','#3182ce','#38a169','#d69e2e']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}}});
+
+            const dg={};
+            leads.forEach(l=>{const d=new Date(l.timestamp);if(!isNaN(d.getTime())){const k=d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'});dg[k]=(dg[k]||0)+1;}});
+            const sd=Object.keys(dg).sort((a,b)=>{const[da,ma]=a.split('/');const[db,mb]=b.split('/');return new Date(2025,ma-1,da)-new Date(2025,mb-1,db);});
+            if(trendChart)trendChart.destroy();
+            trendChart=new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:sd.slice(-10),datasets:[{label:'Lead/Giorno',data:sd.slice(-10).map(d=>dg[d]),borderColor:'#667eea',backgroundColor:'rgba(102,126,234,0.1)',tension:0.4,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{font:{size:10}}},x:{ticks:{font:{size:10}}}}}});
+
+            const p=leads.filter(l=>l.tipo.toLowerCase()==='preventivo').length;
+            const c=leads.filter(l=>l.tipo.toLowerCase()==='consulenza').length;
+            const i=leads.filter(l=>l.tipo.toLowerCase()==='info_generiche').length;
+            const a=leads.filter(l=>l.tipo.toLowerCase()==='acquisto').length;
+            if(funnelChart)funnelChart.destroy();
+            funnelChart=new Chart(document.getElementById('funnelChart'),{type:'bar',data:{labels:['🔴 Caldi','🟠 Tiepidi','🔵 Freddi','🟢 Chiusi'],datasets:[{label:'Lead',data:[p,c,i,a],backgroundColor:['#e53e3e','#dd6b20','#3182ce','#38a169']}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{font:{size:10}}},y:{ticks:{font:{size:10}}}}}});
+        }
+
+        function renderLeads(leads) {
+            const c=document.getElementById('content');
+            if(leads.length===0){c.innerHTML='<div class="no-results">😔 Nessuna richiesta trovata</div>';return;}
+            c.innerHTML='<div class="leads-grid">'+leads.map(l=>`
+                <div class="lead-card ${getLeadClass(l.tipo)}">
+                    <div class="lead-header">
+                        <div class="lead-title">
+                            <span class="lead-name">${l.nome!=='0'&&l.nome?l.nome:'👤 Anonimo'}</span>
+                            <span class="badge ${getBadgeClass(l.tipo)}">${getTipoLabel(l.tipo)}</span>
+                        </div>
+                        <div class="lead-date">📅 ${formatDate(l.timestamp)}</div>
+                    </div>
+                    <div class="lead-contacts">
+                        <div class="contact-item">📧 ${l.email!=='0'&&l.email?l.email:'N/D'}</div>
+                        <div class="contact-item">📞 ${l.telefono!=='0'&&l.telefono?l.telefono:'N/D'}</div>
+                    </div>
+                    <div class="lead-details">
+                        <div class="lead-details-title">📝 Dettagli:</div>
+                        <div class="lead-details-text">${l.dettagli!=='0'&&l.dettagli?l.dettagli:'Nessun dettaglio'}</div>
+                    </div>
+                    <div class="lead-footer">
+                        <span class="consent-badge ${l.consenso==='SI'?'consent-yes':'consent-no'}">${l.consenso==='SI'?'✅':'❌'} Consenso: ${l.consenso}</span>
+                        <span class="status-badge">${l.status||'nuovo'}</span>
+                    </div>
+                </div>
+            `).join('')+'</div>';
+        }
+
+        function filterAndSort() {
+            const ft=document.getElementById('filterType').value;
+            const sd=document.getElementById('sortDate').value;
+            const st=document.getElementById('searchInput').value.toLowerCase();
+            const df=document.getElementById('dateFrom').value;
+            const dt=document.getElementById('dateTo').value;
+            let f=[...allLeads];
+            if(st)f=f.filter(l=>(l.nome&&l.nome.toLowerCase().includes(st))||(l.email&&l.email.toLowerCase().includes(st)));
+            if(ft!=='all')f=f.filter(l=>l.tipo.toLowerCase()===ft);
+            if(df){const fd=new Date(df);f=f.filter(l=>new Date(l.timestamp)>=fd);}
+            if(dt){const td=new Date(dt);td.setHours(23,59,59);f=f.filter(l=>new Date(l.timestamp)<=td);}
+            f.sort((a,b)=>{const da=new Date(a.timestamp);const db=new Date(b.timestamp);return sd==='desc'?db-da:da-db;});
+            document.getElementById('resultsCount').textContent=f.length;
+            updateKPIs(f);
+            updateCharts(f);
+            renderLeads(f);
+        }
+
+        function exportCSV() {
+            const ft=document.getElementById('filterType').value;
+            const st=document.getElementById('searchInput').value.toLowerCase();
+            let f=[...allLeads];
+            if(st)f=f.filter(l=>(l.nome&&l.nome.toLowerCase().includes(st))||(l.email&&l.email.toLowerCase().includes(st)));
+            if(ft!=='all')f=f.filter(l=>l.tipo.toLowerCase()===ft);
+            const h=['Timestamp','Nome','Email','Telefono','Tipo','Dettagli','Consenso','Status'];
+            const csv=[h.join(','),...f.map(l=>[l.timestamp,l.nome,l.email,l.telefono,l.tipo,`"${l.dettagli}"`,l.consenso,l.status].join(','))].join('\n');
+            const b=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+            const lnk=document.createElement('a');
+            lnk.href=URL.createObjectURL(b);
+            lnk.download=`lead_export_${new Date().toISOString().split('T')[0]}.csv`;
+            lnk.click();
+        }
+
+        async function loadData() {
+            const c=document.getElementById('content');
+            c.innerHTML='<div class="loading">⏳ Caricamento dati...</div>';
+            try{
+                const r=await fetch('https://sheetdb.io/api/v1/xwwrtwap9nlx3');
+                if(!r.ok)throw new Error('Impossibile accedere');
+                const d=await r.json();
+                allLeads=d.map(row=>({timestamp:row.Timestamp||'',nome:row.Nome||'0',email:row.Email||'0',telefono:row.Telefono||'0',tipo:row.Tipo_Richiesta||'info_generiche',dettagli:row.Dettagli||'0',consenso:row.Consenso_Privacy||'NO',status:row.Status||'nuovo'}));
+                filterAndSort();
+            }catch(e){
+                c.innerHTML=`<div class="error"><strong>⚠️ Errore</strong><br>${e.message}</div>`;
+            }
+        }
+
+        document.getElementById('filterType').addEventListener('change',filterAndSort);
+        document.getElementById('sortDate').addEventListener('change',filterAndSort);
+        document.getElementById('searchInput').addEventListener('input',filterAndSort);
+        document.getElementById('dateFrom').addEventListener('change',filterAndSort);
+        document.getElementById('dateTo').addEventListener('change',filterAndSort);
+
+        // PWA Service Worker Registration
+        if('serviceWorker' in navigator){
+            window.addEventListener('load',()=>{
+                const swCode=`
+                    self.addEventListener('install',e=>{self.skipWaiting();});
+                    self.addEventListener('activate',e=>{e.waitUntil(clients.claim());});
+                    self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request));});
+                `;
+                const blob=new Blob([swCode],{type:'application/javascript'});
+                const swUrl=URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl).then(()=>{
+                    console.log('PWA Ready!');
+                }).catch(e=>console.log('SW Error:',e));
+            });
+        }
+
+        // Install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt',e=>{
+            e.preventDefault();
+            deferredPrompt=e;
+            showInstallButton();
+        });
+
+        function showInstallButton(){
+            const installDiv=document.createElement('div');
+            installDiv.style.cssText='position:fixed;bottom:20px;right:20px;background:#667eea;color:white;padding:15px 20px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.3);cursor:pointer;z-index:9999;font-size:14px;font-weight:600;';
+            installDiv.innerHTML='📱 Installa App';
+            installDiv.onclick=()=>{
+                if(deferredPrompt){
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then(r=>{
+                        deferredPrompt=null;
+                        installDiv.remove();
+                    });
+                }
+            };
+            document.body.appendChild(installDiv);
+        }
+
+        loadData();
+    </script>
+</body>
+</html>
